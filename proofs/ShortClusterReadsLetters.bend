@@ -14,10 +14,6 @@ def Laws.short_step(cc, rest, args, up, subs, path, bs, pos, seen, h_dd, h_dash,
   %e1 : {S.parse.step.end(_, tok, S.Here{args, up, subs, path, bs, pos, False{}, seen})
     == S.cluster(SCon{cc, rest}, tok, st,
       False{}) : S.St}
-  e4 = Equal.sym(Cmp, String.order.go(SCon{cc, rest}, "elp", LT{}), LT{}, Eq.string_order_lt(SCon{cc, rest}, "elp"))
-  %e4 : {S.parse.step.help(Bool.and(Cmp.is_eq(_), Bool.not(seen)), tok,
-    S.Here{args, up, subs, path, bs, pos, False{}, seen})
-    == S.cluster(SCon{cc, rest}, tok, st, False{}) : S.St}
   e3 = Equal.sym(Bool, Char.is_eq(cc, '-'), False{}, h_dash)
   %e3 : {S.parse.step.kind.go(String.starts_with.go.if("", rest, _), True{}, tok,
     S.Here{args, up, subs, path, bs, pos, False{}, seen})
