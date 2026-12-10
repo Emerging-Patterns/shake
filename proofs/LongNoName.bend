@@ -112,9 +112,6 @@ def lnv.asks(
       %ee : {Bool.and(Bool.or(_, Bool.and(String.eq("--" ++ body, "-V"),
           Maybe.is_none(&2, S.Arg, S.by_long(gg, "version")))),
         Bool.and(List.is_empty(&2, String, path), Maybe.is_some(&2, String, vv))) == False{} : Bool}
-      el = Equal.sym(Cmp, String.order.go(body, "", LT{}), LT{}, Eq.string_order_lt(body, ""))
-      %el : {Bool.and(Bool.and(Cmp.is_eq(_), Bool.not(Maybe.is_some(&2, S.Arg, S.by_long(gg, "version")))),
-        Bool.and(List.is_empty(&2, String, path), Maybe.is_some(&2, String, vv))) == False{} : Bool}
       {==}
 
 def Laws.long_no_name(

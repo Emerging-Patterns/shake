@@ -35,10 +35,6 @@ def L2.unknown_short_step(
   %e1 : {S.parse.step.end(_, "-" ++ SCon{cc, rest}, S.Here{args, up, subs, path, bs, pos, False{}, seen})
     == S.St{S.Dead{S.UnknownFlag{path, "-" ++ SCon{cc,
           rest}}}, args, up, subs, path, bs, pos, False{}, seen} : S.St}
-  e4 = Equal.sym(Cmp, String.order.go(SCon{cc, rest}, "elp", LT{}), LT{}, Eq.string_order_lt(SCon{cc, rest}, "elp"))
-  %e4 : {S.parse.step.help(Bool.and(Cmp.is_eq(_), Bool.not(seen)), "-" ++ SCon{cc, rest},
-    S.Here{args, up, subs, path, bs, pos, False{}, seen}) == S.St{S.Dead{S.UnknownFlag{path, "-" ++ SCon{cc,
-          rest}}}, args, up, subs, path, bs, pos, False{}, seen} : S.St}
   e3 = Equal.sym(Bool, Char.is_eq(cc, '-'), False{}, h_dash)
   %e3 : {S.parse.step.kind.go(String.starts_with.go.if("", rest, _), True{}, "-" ++ SCon{cc, rest},
     S.Here{args, up, subs, path, bs, pos, False{}, seen}) == S.St{S.Dead{S.UnknownFlag{path, "-" ++ SCon{cc,

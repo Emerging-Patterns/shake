@@ -42,8 +42,10 @@ def ct.front(ss: String, +post: String) -> ct.has(ss ++ post, ss):
     case SNil{}:
       ct.nil(post)
     case SCon{+hh, +tt}:
-      e1 = Equal.sym(Bool, String.starts_with(SCon{hh, tt ++ post}, SCon{hh, tt}), True{},
-        ct.starts(SCon{hh, tt}, post))
+      e1 = Equal.sym(Bool, String.contains.at(SCon{hh, tt}, hh, tt ++ post), True{},
+        Equal.trans(Bool, String.contains.at(SCon{hh, tt}, hh, tt ++ post),
+          String.starts_with(SCon{hh, tt ++ post}, SCon{hh, tt}), True{},
+          Eq.contains_at(SCon{hh, tt}, hh, tt ++ post), ct.starts(SCon{hh, tt}, post)))
       %e1 : {String.contains.if(tt ++ post, SCon{hh, tt}, _) == True{} : Bool}
       {==}
 
@@ -66,7 +68,7 @@ def ct.after(pre: String, +qq: String, +ss: String, hh: ct.has(qq, ss)) -> ct.ha
     case SNil{}:
       hh
     case SCon{+ch, +tt}:
-      ct.if(tt ++ qq, ss, String.starts_with(SCon{ch, tt ++ qq}, ss), ct.after(tt, qq, ss, hh))
+      ct.if(tt ++ qq, ss, String.contains.at(ss, ch, tt ++ qq), ct.after(tt, qq, ss, hh))
 
 # a string contained in the part after `pp` is contained in the whole
 def ct.step(

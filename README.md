@@ -17,7 +17,7 @@ import shake@0.6.0.0/main.bend as Shake
 `shake@0.6.0.0` resolves to `0xa383b26a5a0ef35663b3615d7aedf9e3`;
 `import 0xa383b26a5a0ef35663b3615d7aedf9e3/main.bend` pins it by content.
 shake needs bend 2.0.32 or later (see below), and is built and checked on
-bend 2.0.38.
+bend 2.0.41.
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
 package in `ez.toml` (`ez init` makes one):
