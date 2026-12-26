@@ -7,17 +7,22 @@ commands; `help` writes usage.
 ## Install
 
 With [Bend](https://github.com/bendlang/bend) alone there is nothing to
-install: import shake by its hub name, at v0.6.0, and `bend` fetches it from
+install: import shake by its hub name, and `bend` fetches it from
 [the hub](https://hub.bend-lang.com) into `~/.bend/lib` on the first run.
 
+<!-- x-release-please-start-version -->
 ```bend
-import shake@0.6.0.0/main.bend as Shake
+import shake@0.9.0.0/main.bend as Shake
 ```
+<!-- x-release-please-end -->
 
-`shake@0.6.0.0` resolves to `0xa383b26a5a0ef35663b3615d7aedf9e3`;
-`import 0xa383b26a5a0ef35663b3615d7aedf9e3/main.bend` pins it by content.
+<!-- x-release-please-start-version -->
+To pin it by content instead, import `0x<hash>/main.bend`, with the hash
+<https://hub.bend-lang.com/name/shake@0.9.0.0> answers with.
+<!-- x-release-please-end -->
+
 shake needs bend 2.0.32 or later (see below), and is built and checked on
-bend 2.0.41.
+the Bend [flake.nix](flake.nix) pins.
 
 Or with [ez](https://github.com/Emerging-Patterns/ez), which records the
 package in `ez.toml` (`ez init` makes one):
@@ -32,8 +37,9 @@ A spec, a parse, and a read. `Shake.argv()` is the command line without
 the program name; `parse` answers `Done` with what the words bound, or
 `Fail` with why they could not be bound:
 
+<!-- x-release-please-start-version -->
 ```bend
-import shake@0.6.0.0/main.bend as Shake
+import shake@0.9.0.0/main.bend as Shake
 
 def spec() -> Shake.Cli:
   Shake.app("hi", "Say hello.", None{},
@@ -53,6 +59,7 @@ def main() -> IO(Unit):
     av : List<&2, String> <- Shake.argv()
     IO.print(greet(Shake.parse(spec(), av)))
 ```
+<!-- x-release-please-end -->
 
 `bend hi.bend -- --name Ada` prints `hello Ada`, and so does a compiled
 `hi.bin --name Ada`. The same code works in an ez project, where
