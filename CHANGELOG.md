@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/Emerging-Patterns/shake/compare/v0.9.0...v0.10.0) (2026-12-28)
+
+
+### Features
+
+* a mistyped subcommand is told the one it is close to ([#87](https://github.com/Emerging-Patterns/shake/issues/87)) ([2589a1f](https://github.com/Emerging-Patterns/shake/commit/2589a1ff9cc5e6335d7713a625d8c221bdda80f1))
+
 ## [0.9.0](https://github.com/Emerging-Patterns/shake/compare/v0.8.0...v0.9.0) (2026-11-16)
 
 
