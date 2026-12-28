@@ -139,7 +139,16 @@ def Laws.err_text_tip(spec, err, ss, h_sug):
     case S.NeedHelp{+path}:
       tp.none(spec, S.NeedHelp{path}, ss, h_sug)
     case S.Unexpected{+at, +arg}:
-      tp.none(spec, S.Unexpected{at, arg}, ss, h_sug)
+      e1 = Equal.sym(Maybe<&2, String>, S.sug.cmd(spec, at, arg), Some{ss}, h_sug)
+      %e1 : {String.contains(S.err.wrap(spec, at, "error: " ++
+          S.err.word(_, S.err.is_cmd(S.page.at(spec, at), arg), arg)), ss) == True{} : Bool}
+      ct.step("error: unrecognized subcommand '", arg ++ "'" ++ "\n\n  tip: a similar subcommand exists: '" ++ ss ++ "'",
+        "\n\n" ++ S.usage.at(spec, at) ++ "\n\n" ++ S.err.hint(at), ss,
+        ct.step(arg, "'" ++ "\n\n  tip: a similar subcommand exists: '" ++ ss ++ "'",
+          "\n\n" ++ S.usage.at(spec, at) ++ "\n\n" ++ S.err.hint(at), ss,
+          ct.step("'" ++ "\n\n  tip: a similar subcommand exists: '", ss ++ "'",
+            "\n\n" ++ S.usage.at(spec, at) ++ "\n\n" ++ S.err.hint(at), ss,
+            ct.lead(ss, "'", "\n\n" ++ S.usage.at(spec, at) ++ "\n\n" ++ S.err.hint(at)))))
     case S.Repeated{+at, +name}:
       tp.none(spec, S.Repeated{at, name}, ss, h_sug)
     case S.NeedVersion{}:

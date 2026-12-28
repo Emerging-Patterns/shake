@@ -120,7 +120,10 @@ with `-V, --version`, for the spellings shake answers there. For a mistyped long
 clap's tip (`tip: a similar argument exists: '--name'` for `--nmae`), and
 `suggestion` gives that long option word on its own. It picks the closest
 long spelling of the current command's flags and options, and nothing when
-none is close.
+none is close. A mistyped subcommand gets the same: `tool gret` says
+`unrecognized subcommand 'gret'` and
+`tip: a similar subcommand exists: 'greet'`, picked from the subcommands of
+the current command and `help`.
 A successful parse is read one command at a time, as clap's `ArgMatches`
 is: `get`, `get_all` and `on` read the bindings a command made, and
 `sub_name(m)` and `sub_of(m, name)` give the subcommand selected under it and

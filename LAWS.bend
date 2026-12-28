@@ -122,6 +122,7 @@ import ./laws/SpecErrWhere.bend as SpecErrWhere
 import ./laws/StepDies.bend as StepDies
 import ./laws/SubcommandResultsNavigate.bend as SubcommandResultsNavigate
 import ./laws/SubcommandSelects.bend as SubcommandSelects
+import ./laws/SuggestionPicksClosestCommand.bend as SuggestionPicksClosestCommand
 import ./laws/SuggestionPicksClosestLong.bend as SuggestionPicksClosestLong
 import ./laws/UnknownLong.bend as UnknownLong
 import ./laws/UnknownLongDies.bend as UnknownLongDies
