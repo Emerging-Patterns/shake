@@ -83,8 +83,8 @@ def Laws.err_text_usage(spec, err, h_err, h_ver):
     case S.NeedVersion{}:
       Empty.absurd(et.ty(spec, S.NeedVersion{}), Walk.wk.true_false(h_ver))
     case S.Unexpected{+at, +arg}:
-      ("error: unexpected argument '" ++ arg ++ "' found",
-        et.wrap(spec, at, "error: unexpected argument '" ++ arg ++ "' found"))
+      +word = S.err.word(S.sug.cmd(spec, at, arg), S.err.is_cmd(S.page.at(spec, at), arg), arg)
+      ("error: " ++ word, et.wrap(spec, at, "error: " ++ word))
     case S.Repeated{+at, +name}:
       ("error: the argument '" ++ S.err.name(spec, at, name) ++ "' cannot be used multiple times",
         et.wrap(spec, at, "error: the argument '" ++ S.err.name(spec, at, name) ++ "' cannot be used multiple times"))

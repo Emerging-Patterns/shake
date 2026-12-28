@@ -1,6 +1,7 @@
-# `suggestion(spec, err)` is `None` for every error but an `UnknownFlag{at,
-# word}` whose word starts with `--` (laws/LongOptionSplitsAtEquals.bend,
-# laws/UnknownSpellingRefused.bend). For such a word, let `typed` be its chars
+# `suggestion(spec, err)` is `None` for every error but an `Unexpected` word
+# (laws/SuggestionPicksClosestCommand.bend) and an `UnknownFlag{at, word}`
+# whose word starts with `--` (laws/LongOptionSplitsAtEquals.bend,
+# laws/UnknownSpellingRefused.bend). For such an option, let `typed` be its chars
 # after `--` up to its first `=`, and the **candidates** the long spellings of
 # the flags and options of the command at `at`, reached as `help(spec, at)`
 # reaches it (laws/HelpFollowsPath.bend), in spec order; a parent command's
@@ -22,11 +23,21 @@ def how_args(how: S.How) -> List<&2, S.Arg>:
   S.How{_b, _a, _v, args, _s, _u} = how
   args
 
-# LAW: only an unknown option can get a suggestion
+# whether an error refuses a word that names nothing where it stands
+def names_nothing(err: Shake.ParseErr) -> Bool:
+  match err:
+    case S.UnknownFlag{_at, _word}:
+      True{}
+    case S.Unexpected{_at, _word}:
+      True{}
+    case _other:
+      False{}
+
+# LAW: only an unknown option or an unexpected word can get a suggestion
 law sug_other:
   for spec: Shake.Cli
   for +err: Shake.ParseErr
-  for h_err: {D1.unknown.is(err) == False{} : Bool}
+  for h_err: {names_nothing(err) == False{} : Bool}
   {Shake.suggestion(spec, err) == None{} : Maybe<&2, String>}
 
 # LAW: a word that does not start with `--` gets no suggestion

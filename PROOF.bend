@@ -80,6 +80,7 @@ import ./proofs/SpecErrWhere.bend as PSpecErrWhere
 import ./proofs/StepDies.bend as PStepDies
 import ./proofs/SubcommandResultsNavigate.bend as PSubcommandResultsNavigate
 import ./proofs/SubcommandSelects.bend as PSubcommandSelects
+import ./proofs/SuggestionPicksClosestCommand.bend as PSuggestionPicksClosestCommand
 import ./proofs/SuggestionPicksClosestLong.bend as PSuggestionPicksClosestLong
 import ./proofs/UnknownLong.bend as PUnknownLong
 import ./proofs/UnknownLongDies.bend as PUnknownLongDies

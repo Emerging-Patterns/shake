@@ -2116,19 +2116,28 @@ def sug.cands(args: List<&2, Arg>) -> List<&2, String>:
       Arg{_n, _s, long, _k, _h, _r, _d, _c} = hh
       sug.cands.put(long, sug.cands(tt))
 
-# the arguments of the page at the end of a shrinking path
-def sug.args.go(path: List<&2, String>, how: How) -> List<&2, Arg>:
+# the page at the end of a shrinking path
+def page.go(path: List<&2, String>, how: How) -> How:
   match path:
     case Nil{}:
-      How{_b, _a, _v, args, _s, _u} = how
-      args
+      how
     case Con{+hh, tt}:
-      sug.args.go(tt, help.step(how, hh))
+      page.go(tt, help.step(how, hh))
 
-# the arguments of the command at `path`, reached as `help` reaches it
-def sug.args(+app: Cli, path: List<&2, String>) -> List<&2, Arg>:
+# the page of the command at `path`, reached as `help` reaches it
+def page.at(+app: Cli, path: List<&2, String>) -> How:
   Cli{+name, +about, version, args, subs} = app
-  sug.args.go(path, How{name, about, version, args, subs, name})
+  page.go(path, How{name, about, version, args, subs, name})
+
+# the arguments of a page's command
+def how.args(how: How) -> List<&2, Arg>:
+  How{_b, _a, _v, args, _s, _u} = how
+  args
+
+# the subcommands of a page's command
+def how.subs(how: How) -> List<&2, Sub>:
+  How{_b, _a, _v, _g, subs, _u} = how
+  subs
 
 # the spelling a long option word was typed with: its chars up to `=`
 def sug.typed(cut: String & Maybe<&2, String>) -> String:
@@ -2149,14 +2158,47 @@ def sug.word.go(long: Bool, +app: Cli, +at: List<&2, String>, +word: String) -> 
     case False{}:
       None{}
     case True{}:
-      sug.found(sug.best(sug.cands(sug.args(app, at)), sug.typed(cut_eq(String.drop(word, 2n)))))
+      sug.found(sug.best(sug.cands(how.args(page.at(app, at))), sug.typed(cut_eq(String.drop(word, 2n)))))
 
 # the long spelling a word refused at `at` was likely meant to be
 def sug.word(+app: Cli, +at: List<&2, String>, +word: String) -> Maybe<&2, String>:
   sug.word.go(String.starts_with(word, "--"), app, at, word)
 
-# the long spelling an unknown long option was likely meant to be, as clap's
-# "a similar argument exists"; None for every other error
+# whether a word selects one of these subcommands, or is `help`
+def cmd.known(+subs: List<&2, Sub>, +word: String) -> Bool:
+  Bool.or(String.eq(word, "help"), Maybe.is_some(&2, Sub, find_sub(subs, word)))
+
+# the names of these subcommands, in order, then `help`
+def sug.cmds(subs: List<&2, Sub>) -> List<&2, String>:
+  match subs:
+    case Nil{}:
+      ["help"]
+    case Con{hh, tt}:
+      help.sub_name(hh) <> sug.cmds(tt)
+
+# the closest name to a word that is none of them
+def sug.cmd.new(known: Bool, cands: List<&2, String>, +word: String) -> Maybe<&2, String>:
+  match known:
+    case True{}:
+      None{}
+    case False{}:
+      sug.best(cands, word)
+
+# the suggestion for a word where these subcommands are: none without any
+def sug.cmd.among(subs: List<&2, Sub>, +word: String) -> Maybe<&2, String>:
+  match subs:
+    case Nil{}:
+      None{}
+    case Con{+hh, +tt}:
+      sug.cmd.new(cmd.known(hh <> tt, word), sug.cmds(hh <> tt), word)
+
+# the subcommand a word refused at `at` was likely meant to be
+def sug.cmd(+app: Cli, +at: List<&2, String>, +word: String) -> Maybe<&2, String>:
+  sug.cmd.among(how.subs(page.at(app, at)), word)
+
+# the long spelling an unknown long option was likely meant to be, or the
+# subcommand an unexpected word was, as clap's "a similar argument exists";
+# None for every other error
 def suggestion(+app: Cli, ee: ParseErr) -> Maybe<&2, String>:
   match ee:
     case UnknownFlag{+at, +word}:
@@ -2169,8 +2211,8 @@ def suggestion(+app: Cli, ee: ParseErr) -> Maybe<&2, String>:
       None{}
     case NeedHelp{_path}:
       None{}
-    case Unexpected{_at, _arg}:
-      None{}
+    case Unexpected{+at, +arg}:
+      sug.cmd(app, at, arg)
     case Repeated{_at, _name}:
       None{}
     case NeedVersion{}:
@@ -2183,6 +2225,29 @@ def sug.tip(mm: Maybe<&2, String>) -> String:
       ""
     case Some{ss}:
       "\n\n  tip: a similar argument exists: '" ++ ss ++ "'"
+
+# whether a command takes no words but its subcommands', and `word` is none
+def err.is_cmd(how: How, +word: String) -> Bool:
+  How{_b, _a, _v, args, +subs, _u} = how
+  Bool.and(Bool.not(List.is_empty(&2, Sub, subs)),
+    Bool.and(List.is_empty(&2, Arg, pos_of(args)), Bool.not(cmd.known(subs, word))))
+
+# an unexpected word with no suggestion, called a subcommand where only one
+# could stand
+def err.word.bare(cmd: Bool, word: String) -> String:
+  match cmd:
+    case True{}:
+      "unrecognized subcommand '" ++ word ++ "'"
+    case False{}:
+      "unexpected argument '" ++ word ++ "' found"
+
+# an unexpected word, with clap's tip when a subcommand is close to it
+def err.word(tip: Maybe<&2, String>, cmd: Bool, word: String) -> String:
+  match tip:
+    case None{}:
+      err.word.bare(cmd, word)
+    case Some{ss}:
+      "unrecognized subcommand '" ++ word ++ "'" ++ "\n\n  tip: a similar subcommand exists: '" ++ ss ++ "'"
 
 # error text; NeedHelp and NeedVersion are empty (the caller prints `help`,
 # or `version_of`)
@@ -2200,8 +2265,8 @@ def err_text(+app: Cli, ee: ParseErr) -> String:
         err.values(err.find(app, at, name)))
     case NeedHelp{_path}:
       ""
-    case Unexpected{+at, arg}:
-      err.wrap(app, at, "error: unexpected argument '" ++ arg ++ "' found")
+    case Unexpected{+at, +arg}:
+      err.wrap(app, at, "error: " ++ err.word(sug.cmd(app, at, arg), err.is_cmd(page.at(app, at), arg), arg))
     case Repeated{+at, +name}:
       err.wrap(app, at, "error: the argument '" ++ err.name(app, at, name) ++ "' cannot be used multiple times")
     case NeedVersion{}:

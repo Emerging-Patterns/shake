@@ -10,8 +10,8 @@
 # page for a command path. For a failed parse, `help_path` tells a request for help
 # from an error, `version_of` gives the version a request for it asks for,
 # `err_text` writes the message and `err_path` names the command it failed
-# in, and `suggestion` the long spelling a mistyped one was likely meant to
-# be. `check` reports a spec that contradicts itself, and `check_reads` the
+# in, and `suggestion` the long option or the subcommand a mistyped one was
+# likely meant to be. `check` reports a spec that contradicts itself, and `check_reads` the
 # reads of a program that do not fit it. `argv` is the process's arguments.
 # This file is the interface: everything under src/ is internal.
 import Base
@@ -229,8 +229,10 @@ def err_text(+spec: S.Cli, err: S.ParseErr) -> String:
   S.err_text(spec, err)
 
 # for an unknown long option, the long option word of the current command it
-# was likely meant to be, as `--name` for `--nmae`, which `err_text` shows as
-# clap's tip; None for every other error and when nothing is close
+# was likely meant to be, as `--name` for `--nmae`; for a word that names no
+# subcommand where one could stand, the subcommand (or `help`) it was likely
+# meant to be, as `greet` for `gret`. `err_text` shows it as clap's tip. None
+# for every other error and when nothing is close
 def suggestion(+spec: S.Cli, err: S.ParseErr) -> Maybe<&2, String>:
   S.suggestion(spec, err)
 
