@@ -12,13 +12,13 @@ install: import shake by its hub name, and `bend` fetches it from
 
 <!-- x-release-please-start-version -->
 ```bend
-import shake@0.9.0.0/main.bend as Shake
+import shake@0.10.0.0/main.bend as Shake
 ```
 <!-- x-release-please-end -->
 
 <!-- x-release-please-start-version -->
 To pin it by content instead, import `0x<hash>/main.bend`, with the hash
-<https://hub.bend-lang.com/name/shake@0.9.0.0> answers with.
+<https://hub.bend-lang.com/name/shake@0.10.0.0> answers with.
 <!-- x-release-please-end -->
 
 shake needs bend 2.0.32 or later (see below), and is built and checked on
@@ -39,7 +39,7 @@ the program name; `parse` answers `Done` with what the words bound, or
 
 <!-- x-release-please-start-version -->
 ```bend
-import shake@0.9.0.0/main.bend as Shake
+import shake@0.10.0.0/main.bend as Shake
 
 def spec() -> Shake.Cli:
   Shake.app("hi", "Say hello.", None{},
