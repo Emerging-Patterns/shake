@@ -72,4 +72,3 @@ bin/demo.bin greet --name Ada -v
 - `src/` — internal implementation
 - `laws/` & `proofs/` — quantified guarantees (`LAWS.bend`, `PROOF.bend`, checked by `nix flake check`)
 - `examples/demo/` — runnable example
-- `docs/rfc/` — design specifications
