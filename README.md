@@ -1,3 +1,5 @@
+![shake](https://raw.githubusercontent.com/Emerging-Patterns/.github/main/assets/banners/shake.png)
+
 # shake
 
 CLI argument parser for [Bend 2](https://github.com/bendlang/bend). Define flags, options, positionals, environment fallbacks, and subcommands as Bend data, then parse argv and generate help text.
