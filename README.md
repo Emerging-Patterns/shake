@@ -6,8 +6,6 @@ See [docs/reference.md](docs/reference.md) for the full API.
 
 ## Install
 
-Requires Bend 2.0.32+.
-
 ### Bend (without ez)
 
 Import directly from the Bend hub (`bend` fetches it on first run):
